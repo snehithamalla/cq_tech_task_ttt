@@ -1,15 +1,6 @@
 # Tic Tac Toe
 
-A browser-based Tic Tac Toe game where you play as **X** against the computer (**O**). Game state is saved on the server so you can refresh the page and continue where you left off.
-
-## How to Run
-
-```bash
-npm install
-npm start
-```
-
-Then open [http://localhost:3000](http://localhost:3000) in your browser.
+A browser-based Tic Tac Toe game where you play as X against the computer O. Game state is saved on the server so you can refresh the page and continue where you left off.
 
 ## Computer AI Logic
 

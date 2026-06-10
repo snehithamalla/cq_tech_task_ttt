@@ -7,10 +7,12 @@ const app = express();
 app.use(express.json());
 app.use(express.static(__dirname));
 
-const GAMES_DIR = path.join(__dirname, "games");
+const GAMES_DIR = process.env.VERCEL
+  ? path.join("/tmp", "games")
+  : path.join(__dirname, "games");
 
 if (!fs.existsSync(GAMES_DIR)) {
-  fs.mkdirSync(GAMES_DIR);
+  fs.mkdirSync(GAMES_DIR, { recursive: true });
 }
 
 function getGamePath(gameId) {
@@ -75,7 +77,11 @@ app.post("/api/game/:id/restart", (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
