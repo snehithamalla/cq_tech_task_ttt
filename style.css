@@ -1,0 +1,136 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100vh;
+
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.container {
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 40px;
+
+  backdrop-filter: blur(10px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+}
+
+h1 {
+  margin-bottom: 30px;
+
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(100, 180, 255, 0.5);
+}
+
+#board {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 110px);
+
+  gap: 8px;
+
+  margin-bottom: 28px;
+}
+
+.cell {
+  width: 110px;
+  height: 110px;
+
+  font-size: 44px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: #ffffff;
+
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.cell:hover:not(:disabled) {
+  background: rgba(100, 180, 255, 0.18);
+  border-color: rgba(100, 180, 255, 0.5);
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(100, 180, 255, 0.3);
+}
+
+.cell:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.cell:not(:empty) {
+  cursor: default;
+}
+
+#status {
+  min-height: 34px;
+
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  color: #a8d8ff;
+  text-shadow: 0 0 10px rgba(100, 180, 255, 0.4);
+
+  margin-bottom: 20px;
+}
+
+#restartBtn {
+  padding: 12px 32px;
+
+  cursor: pointer;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+  border: none;
+  border-radius: 30px;
+
+  transition: opacity 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(0, 210, 255, 0.3);
+}
+
+#restartBtn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0, 210, 255, 0.45);
+}
+
+#restartBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(0, 210, 255, 0.25);
+}
+
+/* ── Winning cell highlight ── */
+
+.cell.winning {
+  background: rgba(0, 210, 255, 0.18);
+  border-color: rgba(0, 210, 255, 0.75);
+  color: #00d2ff;
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.4);
+}
